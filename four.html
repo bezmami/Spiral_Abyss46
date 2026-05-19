@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiral Abyss — Галерея Бай Чжу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== ШАПКА (HEADER) ========== -->
+    <header class="header">
+        <div class="logo">
+            <img class="logo-img" src="Pg8RK5F1sh2jx5mxHAY1A-AWrwtT618rXeyGY-9D4gu2BYbrOpc4_rXA7-Ve73EpBhNDEAZKX8oYrQC69JngOIzo.jpg" alt="Логотип Spiral Abyss">
+            <h1>Spiral Abyss</h1>
+        </div>
+        <div class="nav-buttons">
+            <a href="index.html">
+                <button class="nav-btn">Главная</button>
+            </a>
+            <a href="https://vk.com/club237346938">
+                <button class="nav-btn">Перейти в паблик</button>
+            </a>
+        </div>
+    </header>
+
+    <!-- ========== ГАЛЕРЕЯ БАЙ ЧЖУ ========== -->
+    <main class="gallery-container">
+        
+        <div class="gallery-header">
+            <h1 class="gallery-title">🌿 Baizhu Nietzsche</h1>
+            <p class="gallery-subtitle">Галлерея мемов Бай Чжу</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            
+            <!-- ========== СЮДА ДОБАВЛЯЙ КАРТИНКИ ========== -->
+            <!-- 
+                Чтобы добавить новую картинку, скопируй этот блок и вставь ниже,
+                заменив ссылку на путь к твоей картинке:
+                
+                <div class="gallery-item" onclick="openModal('путь_к_картинке.jpg', 'Название арта')">
+                    <img src="путь_к_картинке.jpg" alt="Описание">
+                    <div class="gallery-overlay">
+                        <span>🔍 Нажми для увеличения</span>
+                    </div>
+                </div>
+            -->
+            
+            <!-- ПРИМЕРЫ КАРТИНОК (замени ссылки на свои) -->
+            <div class="gallery-item" onclick="openModal('baizhu1.jpg', '')">
+                <img src="baizhu1.jpg" alt="Бай Чжу арт 1">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('baizhu2.jpg', '')">
+                <img src="baizhu2.jpg" alt="Бай Чжу арт 2">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('baizhu3.jpg', '')">
+                <img src="baizhu3.jpg" alt="Бай Чжу арт 3">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('baizhu4.jpg', '')">
+                <img src="baizhu4.jpg" alt="Бай Чжу арт 4">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <!-- 
+                ========== ИНСТРУКЦИЯ ПО ДОБАВЛЕНИЮ ==========
+                
+                1. Скопируй строку ниже для каждой новой картинки:
+                
+                <div class="gallery-item" onclick="openModal('НОВОЕ_ИМЯ_ФАЙЛА.jpg', 'Бай Чжу #НОМЕР')">
+                    <img src="НОВОЕ_ИМЯ_ФАЙЛА.jpg" alt="Бай Чжу арт НОМЕР">
+                    <div class="gallery-overlay">
+                        <span>🔍 Нажми для увеличения</span>
+                    </div>
+                </div>
+                
+                2. Добавь название картинки в массив galleryImages (в конце страницы)
+                3. Готово!
+            -->
+
+        </div>
+
+        <!-- Кнопка возврата на главную -->
+        <div class="back-home">
+            <a href="index.html">
+                <button class="back-btn">← Вернуться на главную</button>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ========== МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА КАРТИНОК ========== -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+        <button class="modal-prev" onclick="prevImage(event)">&#10094;</button>
+        <button class="modal-next" onclick="nextImage(event)">&#10095;</button>
+    </div>
+
+    <!-- ========== СКРИПТ ДЛЯ РАБОТЫ МОДАЛЬНОГО ОКНА ========== -->
+    <script>
+        // ========== МАССИВ С КАРТИНКАМИ БАЙ ЧЖУ ==========
+        // ДОБАВЛЯЙ НОВЫЕ КАРТИНКИ СЮДА!
+        const galleryImages = [
+            { src: "baizhu1.jpg", caption: "" },
+            { src: "baizhu2.jpg", caption: "" },
+            { src: "baizhu3.jpg", caption: "" },
+            { src: "baizhu4.jpg", caption: "" }
+            // Добавляй новые картинки по примеру:
+            // { src: "твоя_картинка.jpg", caption: "" },
+            // { src: "твоя_картинка2.jpg", caption: "" },
+        ];
+
+        let currentImageIndex = 0;
+
+        // Открыть модальное окно
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Находим индекс текущей картинки
+            currentImageIndex = galleryImages.findIndex(img => img.src === imageSrc);
+            if (currentImageIndex === -1) {
+                currentImageIndex = 0;
+            }
+            
+            modalImg.src = imageSrc;
+            modalCaption.textContent = caption;
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        // Закрыть модальное окно
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        // Предыдущая картинка
+        function prevImage(event) {
+            event.stopPropagation();
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateModalImage();
+        }
+
+        // Следующая картинка
+        function nextImage(event) {
+            event.stopPropagation();
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            updateModalImage();
+        }
+
+        // Обновить картинку в модальном окне
+        function updateModalImage() {
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            modalImg.src = galleryImages[currentImageIndex].src;
+            modalCaption.textContent = galleryImages[currentImageIndex].caption;
+        }
+
+        // Закрытие по клавише Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+            if (event.key === 'ArrowLeft') {
+                prevImage(event);
+            }
+            if (event.key === 'ArrowRight') {
+                nextImage(event);
+            }
+        });
+    </script>
+
+</body>
+</html>

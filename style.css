@@ -1,0 +1,1065 @@
+/* ========== ОБЩИЕ СТИЛИ ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+}
+
+/* ========== ШАПКА (HEADER) ========== */
+.header {
+    background-color: #0a0a0a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 2px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Логотип и название */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo h1 {
+    font-size: 28px;
+    color: white;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+/* Кнопки навигации в шапке */
+.nav-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-btn {
+    background-color: transparent;
+    color: white;
+    border: 2px solid #555;
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: #333;
+    border-color: white;
+    transform: scale(1.05);
+}
+
+/* ========== СТИЛИ ДЛЯ СТРАНИЦЫ ГАЛЕРЕИ ========== */
+
+/* Контейнер галереи */
+.gallery-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Заголовок галереи */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.gallery-title {
+    font-size: 42px;
+    color: white;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff, #aaa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.gallery-subtitle {
+    font-size: 18px;
+    color: #888;
+    font-style: italic;
+}
+
+/* АДАПТИВНАЯ СЕТКА ДЛЯ КАРТИНОК */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+/* КАРТОЧКА С КАРТИНКОЙ */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    border-color: #555;
+}
+
+/* Сама картинка */
+.gallery-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Затемнение при наведении */
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 20px 15px 15px 15px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-overlay span {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+}
+
+/* Кнопка возврата на главную */
+.back-home {
+    text-align: center;
+    margin: 40px 0 20px;
+}
+
+.back-btn {
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #555;
+    transform: scale(1.05);
+}
+
+/* ========== МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА КАРТИНОК ========== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+/* Картинка внутри модального окна */
+.modal-content {
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    cursor: default;
+}
+
+/* Подпись под картинкой */
+.modal-caption {
+    margin-top: 20px;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    background: rgba(0,0,0,0.7);
+    padding: 8px 20px;
+    border-radius: 30px;
+}
+
+/* Кнопка закрытия */
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 1001;
+}
+
+.modal-close:hover {
+    color: #ffcc00;
+    transform: scale(1.1);
+}
+
+/* Кнопки НАЗАД и ВПЕРЁД */
+.modal-prev,
+.modal-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    font-size: 40px;
+    font-weight: bold;
+    padding: 15px 20px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.3s;
+    z-index: 1001;
+}
+
+.modal-prev {
+    left: 20px;
+}
+
+.modal-next {
+    right: 20px;
+}
+
+.modal-prev:hover,
+.modal-next:hover {
+    background-color: rgba(255,255,255,0.3);
+    color: #ffcc00;
+}
+
+/* ========== СТИЛИ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ (КАРТОЧКИ АДМИНОВ) ========== */
+
+/* Баннер */
+.banner {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Приветственный текст */
+.welcome-text {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 auto;
+    color: #ddd;
+}
+
+/* Заголовок "Админ состав" */
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin: 40px 0 20px 0;
+    color: white;
+}
+
+.title-wrapper {
+    text-align: center;
+}
+
+/* Кнопка "Участники" */
+.participants-wrapper {
+    text-align: center;
+    margin: 20px 0 30px 0;
+}
+
+.participants-btn {
+    background-color: #333;
+    color: white;
+    border: 1px solid #666;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.participants-btn:hover {
+    background-color: #555;
+    transform: scale(1.05);
+}
+
+/* КАРТОЧКИ АДМИНОВ */
+.card-dottore,
+.card-baizhu,
+.card-kaveh,
+.card-cyno {
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+    border-radius: 20px;
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 1200px;
+    width: 90%;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-dottore:hover,
+.card-baizhu:hover,
+.card-kaveh:hover,
+.card-cyno:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+}
+
+/* Левая часть с картинкой */
+.card-dottore .card-image,
+.card-baizhu .card-image,
+.card-kaveh .card-image,
+.card-cyno .card-image {
+    flex: 1.2;
+    text-align: center;
+}
+
+/* Правая часть с текстом */
+.card-dottore .card-content,
+.card-baizhu .card-content,
+.card-kaveh .card-content,
+.card-cyno .card-content {
+    flex: 2;
+}
+
+/* Картинки в карточках админов */
+.card-dottore img,
+.card-baizhu img,
+.card-kaveh img,
+.card-cyno img {
+    width: 280px;
+    height: 280px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid #444;
+    transition: transform 0.3s ease;
+}
+
+.card-dottore img:hover,
+.card-baizhu img:hover,
+.card-kaveh img:hover,
+.card-cyno img:hover {
+    transform: scale(1.05);
+    border-color: #888;
+}
+
+/* Заголовки в карточках */
+.card-dottore h1,
+.card-baizhu h1,
+.card-kaveh h1,
+.card-cyno h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+/* Описание в карточках */
+.card-dottore h4,
+.card-baizhu h4,
+.card-kaveh h4,
+.card-cyno h4 {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ccc;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+/* Кнопки в карточках */
+.card-dottore button,
+.card-baizhu button,
+.card-kaveh button,
+.card-cyno button {
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #555;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.card-dottore button:hover,
+.card-baizhu button:hover,
+.card-kaveh button:hover,
+.card-cyno button:hover {
+    background-color: #444;
+    border-color: white;
+    transform: scale(1.02);
+}
+
+/* Ссылки в карточках */
+.card-dottore a,
+.card-baizhu a,
+.card-kaveh a,
+.card-cyno a {
+    text-decoration: none;
+}
+
+/* ========== СТИЛИ ДЛЯ СТРАНИЦЫ ПРАВИЛ ========== */
+.rules-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.rules-main-title {
+    text-align: center;
+    font-size: 36px;
+    color: white;
+    margin-bottom: 50px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+}
+
+.rules-volume-title {
+    font-size: 28px;
+    color: #ffcc00;
+    margin: 40px 0 20px 0;
+    padding-left: 15px;
+    border-left: 4px solid #ffcc00;
+}
+
+.rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+}
+
+.rules-list li {
+    background-color: #1a1a1a;
+    margin: 10px 0;
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+    border-left: 3px solid #444;
+}
+
+.rules-list li:hover {
+    background-color: #222;
+    border-left-color: #ffcc00;
+    transform: translateX(5px);
+}
+
+.rules-footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 30px;
+    background: linear-gradient(135deg, #111, #1a1a1a);
+    border-radius: 20px;
+}
+
+.rules-footer h2 {
+    color: #aaa;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.rules-footer .end-text {
+    color: #ffcc00;
+    font-size: 24px;
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+
+/* Планшеты */
+@media (max-width: 768px) {
+    .header {
+        padding: 12px 20px;
+    }
+    
+    .logo h1 {
+        font-size: 22px;
+    }
+    
+    .logo-img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .nav-btn {
+        padding: 6px 15px;
+        font-size: 14px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 15px;
+    }
+    
+    .gallery-title {
+        font-size: 32px;
+    }
+    
+    .gallery-item img {
+        height: 220px;
+    }
+    
+    /* Карточки админов на планшетах */
+    .card-dottore,
+    .card-baizhu,
+    .card-kaveh,
+    .card-cyno {
+        flex-direction: column;
+        text-align: center;
+        width: 95%;
+    }
+    
+    .card-dottore img,
+    .card-baizhu img,
+    .card-kaveh img,
+    .card-cyno img {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .card-dottore h1,
+    .card-baizhu h1,
+    .card-kaveh h1,
+    .card-cyno h1 {
+        font-size: 26px;
+    }
+    
+    .rules-main-title {
+        font-size: 28px;
+    }
+    
+    .rules-volume-title {
+        font-size: 22px;
+    }
+    
+    .modal-prev,
+    .modal-next {
+        font-size: 30px;
+        padding: 10px 15px;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 480px) {
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+    }
+    
+    .nav-buttons {
+        gap: 12px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 10px;
+    }
+    
+    .gallery-title {
+        font-size: 26px;
+    }
+    
+    .gallery-item img {
+        height: 180px;
+    }
+    
+    .gallery-container {
+        padding: 20px 10px;
+    }
+    
+    .card-dottore img,
+    .card-baizhu img,
+    .card-kaveh img,
+    .card-cyno img {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .card-dottore h1,
+    .card-baizhu h1,
+    .card-kaveh h1,
+    .card-cyno h1 {
+        font-size: 22px;
+    }
+    
+    .card-dottore h4,
+    .card-baizhu h4,
+    .card-kaveh h4,
+    .card-cyno h4 {
+        font-size: 14px;
+    }
+    
+    .participants-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+    
+    .welcome-text {
+        font-size: 14px;
+    }
+    
+    .modal-close {
+        font-size: 35px;
+        top: 10px;
+        right: 20px;
+    }
+    
+    .modal-caption {
+        font-size: 14px;
+    }
+    
+    .rules-list li {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+}
+ <div class="participant-card">
+    <div class="participant-image">
+        <img src="новая_картинка.jpg" alt="Имя участника">
+    </div>
+    <div class="participant-info">
+        <h1>Имя участника</h1>
+        <h4>Описание участника</h4>
+    </div>
+</div>
+
+/* ========== СТИЛИ ДЛЯ СТРАНИЦЫ УЧАСТНИКОВ ========== */
+
+/* Контейнер для страницы участников */
+.participants-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Заголовок страницы участников */
+.participants-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.participants-title {
+    font-size: 42px;
+    color: white;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff, #aaa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.participants-subtitle {
+    font-size: 18px;
+    color: #ccc;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Сетка для карточек участников - 3 колонки */
+.participants-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+/* КАРТОЧКА УЧАСТНИКА (как у админов - горизонтальная) */
+.participant-card {
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.participant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    border-color: #555;
+}
+
+/* Картинка участника (МЕНЬШЕ) */
+.participant-image {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+}
+
+.participant-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #444;
+    transition: transform 0.3s ease;
+}
+
+.participant-card:hover .participant-image img {
+    transform: scale(1.05);
+    border-color: #888;
+}
+
+/* Информация об участнике */
+.participant-info {
+    flex: 1;
+}
+
+.participant-info h1 {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 5px;
+    word-break: break-word;
+}
+
+.participant-info h4 {
+    font-size: 12px;
+    color: #bbb;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+/* Адаптивность для страницы участников */
+@media (max-width: 900px) {
+    .participants-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .participants-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .participants-title {
+        font-size: 32px;
+    }
+    
+    .participants-subtitle {
+        font-size: 14px;
+    }
+    
+    .participant-card {
+        padding: 12px;
+    }
+    
+    .participant-image {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .participant-info h1 {
+        font-size: 16px;
+    }
+    
+    .participant-info h4 {
+        font-size: 11px;
+    }
+}
+/* ========== ФОН ДЛЯ ВСЕХ СТРАНИЦ ========== */
+
+body {
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('pic.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: brightness(0.35);  /* Меняй цифру для яркости */
+    z-index: -1;
+}
+
+/* ========== ФОН ДЛЯ КАРТОЧЕК АДМИНОВ ========== */
+
+/* Фон для каждой карточки админа */
+.card-dottore,
+.card-baizhu,
+.card-kaveh,
+.card-cyno {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Затемнённый фон для карточек админов */
+.card-dottore::before,
+.card-baizhu::before,
+.card-kaveh::before,
+.card-cyno::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('picic.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.35);  /* Приглушение яркости */
+    z-index: 0;
+}
+
+/* Чтобы контент был поверх фона */
+.card-dottore .card-image,
+.card-dottore .card-content,
+.card-baizhu .card-image,
+.card-baizhu .card-content,
+.card-kaveh .card-image,
+.card-kaveh .card-content,
+.card-cyno .card-image,
+.card-cyno .card-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Немного затемняем фон при наведении (опционально) */
+.card-dottore:hover::before,
+.card-baizhu:hover::before,
+.card-kaveh:hover::before,
+.card-cyno:hover::before {
+    filter: brightness(0.25);
+    transition: filter 0.3s ease;
+}
+/* ========== ФОН ДЛЯ КАРТОЧЕК УЧАСТНИКОВ ========== */
+
+/* Фон для каждой карточки участника */
+.participant-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Затемнённый фон для карточек участников */
+.participant-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('zoloto4.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.35);  /* Приглушение яркости */
+    z-index: 0;
+    transition: filter 0.3s ease;
+}
+
+/* При наведении фон становится чуть ярче */
+.participant-card:hover::before {
+    filter: brightness(0.45);
+}
+
+/* Чтобы контент (картинка и текст) были поверх фона */
+.participant-card .participant-image,
+.participant-card .participant-info {
+    position: relative;
+    z-index: 1;
+}
+
+/* Немного затемняем фон картинки участника, чтобы текст читался лучше */
+.participant-card .participant-info {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+/* ========== СТИЛИ ДЛЯ НОВЫХ АДМИНОВ (ШАБЛОН) ========== */
+
+.card-newadmin {
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+    border-radius: 20px;
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 1200px;
+    width: 90%;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-newadmin:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+}
+
+.card-newadmin .card-image {
+    flex: 1.2;
+    text-align: center;
+}
+
+.card-newadmin .card-content {
+    flex: 2;
+}
+
+.card-newadmin img {
+    width: 280px;
+    height: 280px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid #444;
+    transition: transform 0.3s ease;
+}
+
+.card-newadmin img:hover {
+    transform: scale(1.05);
+    border-color: #888;
+}
+
+.card-newadmin h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.card-newadmin h4 {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ccc;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.card-newadmin button {
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #555;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.card-newadmin button:hover {
+    background-color: #444;
+    border-color: white;
+    transform: scale(1.02);
+}
+
+.card-newadmin a {
+    text-decoration: none;
+}
+/* ========== ФОН ДЛЯ КАРТОЧЕК АДМИНОВ ========== */
+
+/* Общий стиль для всех карточек админов */
+.card-dottore,
+.card-baizhu,
+.card-kaveh,
+.card-cyno,
+.card-newadmin {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Затемнённый фон для всех карточек админов */
+.card-dottore::before,
+.card-baizhu::before,
+.card-kaveh::before,
+.card-cyno::before,
+.card-newadmin::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('picic.png');  /* Общая картинка для всех */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.35);  /* Приглушение яркости */
+    z-index: 0;
+    transition: filter 0.3s ease;
+}
+
+/* При наведении фон становится чуть ярче */
+.card-dottore:hover::before,
+.card-baizhu:hover::before,
+.card-kaveh:hover::before,
+.card-cyno:hover::before,
+.card-newadmin:hover::before {
+    filter: brightness(0.45);
+}
+
+/* Контент поверх фона */
+.card-dottore .card-image,
+.card-dottore .card-content,
+.card-baizhu .card-image,
+.card-baizhu .card-content,
+.card-kaveh .card-image,
+.card-kaveh .card-content,
+.card-cyno .card-image,
+.card-cyno .card-content,
+.card-newadmin .card-image,
+.card-newadmin .card-content {
+    position: relative;
+    z-index: 1;
+}

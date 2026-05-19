@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiral Abyss — Галерея Кавеха</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== ШАПКА (HEADER) ========== -->
+    <header class="header">
+        <div class="logo">
+            <img class="logo-img" src="Pg8RK5F1sh2jx5mxHAY1A-AWrwtT618rXeyGY-9D4gu2BYbrOpc4_rXA7-Ve73EpBhNDEAZKX8oYrQC69JngOIzo.jpg" alt="Логотип Spiral Abyss">
+            <h1>Spiral Abyss</h1>
+        </div>
+        <div class="nav-buttons">
+            <a href="index.html">
+                <button class="nav-btn">Главная</button>
+            </a>
+            <a href="https://vk.com/club237346938">
+                <button class="nav-btn">Перейти в паблик</button>
+            </a>
+        </div>
+    </header>
+
+    <!-- ========== ГАЛЕРЕЯ КАВЕХА ========== -->
+    <main class="gallery-container">
+        
+        <div class="gallery-header">
+            <h1 class="gallery-title">🏛️ 'kaveh 'al</h1>
+            <p class="gallery-subtitle">Галерея сваги Кавеха</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            
+            <!-- ========== КАРТИНКИ КАВЕХА ========== -->
+            
+            <div class="gallery-item" onclick="openModal('96qSATeVGc9991s-fcPuPNIYOcrrkCwoAbAiZ9TNMPzNONgL6uSahOBR17cNdq8vgdmodDTNTWigIVICVBi4Nyvj.jpg', )">
+                <img src="96qSATeVGc9991s-fcPuPNIYOcrrkCwoAbAiZ9TNMPzNONgL6uSahOBR17cNdq8vgdmodDTNTWigIVICVBi4Nyvj.jpg" alt="Кавех арт 1">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('FCrvVZ-7mQoRHN3cpnQdVnaBJZy8PWe6ZxrbSnhmIBJ4mKO87HpVpMM-AVHawHdVw9sHL7KRNYkY5RNJTvsTuljN.jpg', )">
+                <img src="FCrvVZ-7mQoRHN3cpnQdVnaBJZy8PWe6ZxrbSnhmIBJ4mKO87HpVpMM-AVHawHdVw9sHL7KRNYkY5RNJTvsTuljN.jpg" alt="Кавех арт 2">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('II-CkP7YHfWwiGJtQIVOojMsJ8WRGy1d3VLdIxRMr40a965jlLPqK9qoiQVtLaFl7fi2h3xhtaKxXLFGolCgoQ4U.jpg', )">
+                <img src="II-CkP7YHfWwiGJtQIVOojMsJ8WRGy1d3VLdIxRMr40a965jlLPqK9qoiQVtLaFl7fi2h3xhtaKxXLFGolCgoQ4U.jpg" alt="Кавех арт 3">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('KeriOFdobtVgvzU9zr-AmwT3W3TUIH6t577X50cgLjuH_IvWbEmNn9IdbGPI_DecTAfl9NMWKh9ebXEeXgKMxyN2.jpg', )">
+                <img src="KeriOFdobtVgvzU9zr-AmwT3W3TUIH6t577X50cgLjuH_IvWbEmNn9IdbGPI_DecTAfl9NMWKh9ebXEeXgKMxyN2.jpg" alt="Кавех арт 4">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('XsTxoWcz0vtDHuqskGeaAVTOXUVcJXnvFPAMPY4oAXyt_BIBcp-1hru4nWjYOEHrJLJSPVasdsQH6-Up9ePT_OdS.jpg', )">
+                <img src="XsTxoWcz0vtDHuqskGeaAVTOXUVcJXnvFPAMPY4oAXyt_BIBcp-1hru4nWjYOEHrJLJSPVasdsQH6-Up9ePT_OdS.jpg" alt="Кавех арт 5">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('fCKxLjqTNlw5S5mTjxqBO80oHSD-TSiLf78w8OGYBl938_NVV4KB4nJwPOZ_G2naZ4zqIlZSCs7gZWm8PxKWF_YS.jpg', )">
+                <img src="fCKxLjqTNlw5S5mTjxqBO80oHSD-TSiLf78w8OGYBl938_NVV4KB4nJwPOZ_G2naZ4zqIlZSCs7gZWm8PxKWF_YS.jpg" alt="Кавех арт 6">
+                <div class="gallery-overlay">
+                    <span> Нажми для увеличения</span>
+                </div>
+            </div>
+
+            <!-- ========== ДЛЯ ДОБАВЛЕНИЯ НОВЫХ КАРТИНОК ========== -->
+            <!-- 
+                Чтобы добавить новую картинку, скопируй этот блок и вставь ниже,
+                заменив ссылку на путь к твоей картинке:
+                
+                <div class="gallery-item" onclick="openModal('новая_картинка.jpg', 'Кавех #7')">
+                    <img src="новая_картинка.jpg" alt="Кавех арт 7">
+                    <div class="gallery-overlay">
+                        <span> Нажми для увеличения</span>
+                    </div>
+                </div>
+            -->
+
+        </div>
+
+        <!-- Кнопка возврата на главную -->
+        <div class="back-home">
+            <a href="index.html">
+                <button class="back-btn">← Вернуться на главную</button>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ========== МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА КАРТИНОК ========== -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+        <button class="modal-prev" onclick="prevImage(event)">&#10094;</button>
+        <button class="modal-next" onclick="nextImage(event)">&#10095;</button>
+    </div>
+
+    <!-- ========== СКРИПТ ДЛЯ РАБОТЫ МОДАЛЬНОГО ОКНА ========== -->
+    <script>
+        // ========== МАССИВ С КАРТИНКАМИ КАВЕХА ==========
+        // ДОБАВЛЯЙ НОВЫЕ КАРТИНКИ СЮДА!
+        const galleryImages = [
+            { src: "96qSATeVGc9991s-fcPuPNIYOcrrkCwoAbAiZ9TNMPzNONgL6uSahOBR17cNdq8vgdmodDTNTWigIVICVBi4Nyvj.jpg", caption: "" },
+            { src: "FCrvVZ-7mQoRHN3cpnQdVnaBJZy8PWe6ZxrbSnhmIBJ4mKO87HpVpMM-AVHawHdVw9sHL7KRNYkY5RNJTvsTuljN.jpg", caption: "" },
+            { src: "II-CkP7YHfWwiGJtQIVOojMsJ8WRGy1d3VLdIxRMr40a965jlLPqK9qoiQVtLaFl7fi2h3xhtaKxXLFGolCgoQ4U.jpg", caption: "" },
+            { src: "KeriOFdobtVgvzU9zr-AmwT3W3TUIH6t577X50cgLjuH_IvWbEmNn9IdbGPI_DecTAfl9NMWKh9ebXEeXgKMxyN2.jpg", caption: "" },
+            { src: "XsTxoWcz0vtDHuqskGeaAVTOXUVcJXnvFPAMPY4oAXyt_BIBcp-1hru4nWjYOEHrJLJSPVasdsQH6-Up9ePT_OdS.jpg", caption: "" },
+            { src: "fCKxLjqTNlw5S5mTjxqBO80oHSD-TSiLf78w8OGYBl938_NVV4KB4nJwPOZ_G2naZ4zqIlZSCs7gZWm8PxKWF_YS.jpg", caption: "" }
+            // Добавляй новые картинки по примеру:
+            // { src: "твоя_картинка.jpg", caption: "Кавех #7" },
+        ];
+
+        let currentImageIndex = 0;
+
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            currentImageIndex = galleryImages.findIndex(img => img.src === imageSrc);
+            if (currentImageIndex === -1) {
+                currentImageIndex = 0;
+            }
+            
+            modalImg.src = imageSrc;
+            modalCaption.textContent = caption;
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        function prevImage(event) {
+            event.stopPropagation();
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateModalImage();
+        }
+
+        function nextImage(event) {
+            event.stopPropagation();
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            updateModalImage();
+        }
+
+        function updateModalImage() {
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            modalImg.src = galleryImages[currentImageIndex].src;
+            modalCaption.textContent = galleryImages[currentImageIndex].caption;
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+            if (event.key === 'ArrowLeft') {
+                prevImage(event);
+            }
+            if (event.key === 'ArrowRight') {
+                nextImage(event);
+            }
+        });
+    </script>
+
+</body>
+</html>
